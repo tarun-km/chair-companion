@@ -5,7 +5,7 @@ Surveyed December 2026 by reading public pages. "Not stated" means the page did 
 ## Measuring and fitting
 
 ### 1. WHO Wheelchair Service Training Package, Basic level
-[WHO page](https://www.who.int/publications/i/item/9789241503471) · [Reference manual PDF](https://medbox.org/index.php/dl/5e148832db60a2044c2d4841)
+[WHO page](https://www.who.int/publications/i/item/9789241503471) · [Reference manual PDF](https://medbox.org/index.php/dl/5e148832db60a2044c2d1f4e)
 - **Features:** measuring method, body-to-chair size table, fitting checklist, "safe and ready" checklist, home-care table, posters and videos.
 - **Does well:** the authority in this field, written for low-resource settings, with clear drawings. Mobility India contributed.
 - **Does badly for our user:** written for trained staff, long, in PDF form. We did not find a Hindi edition.

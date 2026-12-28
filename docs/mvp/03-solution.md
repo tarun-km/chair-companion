@@ -55,7 +55,7 @@ Prescription or clinical fitting, payments, repair marketplace.
 
 ## Sizing rules used (DRAFT until a wheelchair professional reviews them)
 
-Page numbers refer to the [WHO Basic level reference manual](https://medbox.org/index.php/dl/5e148832db60a2044c2d4841).
+Page numbers refer to the [WHO Basic level reference manual](https://medbox.org/index.php/dl/5e148832db60a2044c2d1f4e).
 
 | Chair size | Rule | Source |
 |---|---|---|

@@ -6,6 +6,81 @@ Part of the **[Open-Source Arena](https://github.com/tarun-km/opensource-arena)*
 
 Status: **Build**: a real gap remains, and this project designs and builds the answer.
 
+## The MVP
+
+An offline web app that measures, matches and maintains. **Early version: not tested with disabled users, and not checked by a wheelchair professional.**
+
+| Measure with a helper | Get the chair size | Find a used chair that fits |
+|---|---|---|
+| <img src="docs/screenshots/measure-thigh.png" width="240" alt="Left thigh length, step 3 of 8, with a drawing of a seated person and a measuring arrow from lower back to knee"> | <img src="docs/screenshots/size.png" width="240" alt="Your chair size: seat width 40.2 cm, seat depth 39.5 to 42.5 cm, footrest and backrest heights"> | <img src="docs/screenshots/chairs.png" width="240" alt="Used chairs list with size match labels and a note that examples are not real"> |
+
+| Look after it | Something is wrong | In Hindi |
+|---|---|---|
+| <img src="docs/screenshots/care.png" width="240" alt="Care list with eight checks and when each is due"> | <img src="docs/screenshots/fix-stop.png" width="240" alt="The brake does not hold: stop using the chair"> | <img src="docs/screenshots/home-hindi.png" width="240" alt="Home screen in Hindi"> |
+
+More screens: [home](docs/screenshots/home.png), [safety questions](docs/screenshots/safety.png), [when to stop](docs/screenshots/stop.png), [fit check](docs/screenshots/fit.png), [give a chair](docs/screenshots/offer.png), [partner desk](docs/screenshots/desk.png), [settings](docs/screenshots/settings.png), [very large text](docs/screenshots/large-text-kannada.png), [strong contrast](docs/screenshots/contrast-tamil.png), [desktop](docs/screenshots/desktop-home.png).
+
+### Run the MVP
+
+You need [Node.js](https://nodejs.org) 20 or newer. The app itself has no dependencies.
+
+```
+git clone -b mvp-v1 https://github.com/tarun-km/chair-companion.git
+cd chair-companion
+npm start
+```
+
+Open <http://localhost:4178>. After the first visit it also works offline.
+
+Tests:
+
+```
+npm test
+```
+
+Full check in Chrome (journey, offline, accessibility, screenshots):
+
+```
+npm install
+npm run check:ui
+```
+
+### What works
+
+- Safety questions that stop self-measuring when there is a sore or the person cannot sit up alone
+- Eight-step measuring guide with drawings, where two readings must agree within 1 cm
+- Chair size in cm and inches, based on the WHO Basic level manual, with share and print
+- Five-point check of whether a chair fits
+- Eight care tasks with due dates, plus a calendar file so the phone reminds you
+- "What is wrong?" help for nine problems
+- Used chairs sorted by how well they fit, with the reason
+- Give away a chair, partner review, and board file export
+- English, Hindi, Kannada and Tamil, read-aloud, three text sizes, strong contrast, offline
+- No account, no server, nothing sent unless you share it
+
+### What is mock
+
+- **All ten chairs on the board are invented examples**, and are marked "Example"
+- **No partner organisation has joined.** The partner desk works on one device only. Publishing a chair to everyone means committing the exported file as `app/data/chairs.json`
+
+### What is DRAFT
+
+- **Sizing and care advice** needs review by a wheelchair professional. Rules, sources and our own assumptions are listed in [03-solution.md](docs/mvp/03-solution.md#sizing-rules-used-draft-until-a-wheelchair-professional-reviews-them)
+- **Hindi, Kannada and Tamil** were machine-drafted and need native speakers. Everything is in one file: [app/strings.js](app/strings.js)
+
+### Not built yet
+
+- Photos and videos (the app uses drawings)
+- Recorded voices: read-aloud needs a voice for that language on the phone
+- A shared live board, and contact details for partners
+- Testing on real low-end Android phones or with TalkBack
+
+### How it was designed
+
+[1. The problem](docs/mvp/01-problem.md) · [2. What exists](docs/mvp/02-landscape.md) · [3. Our solution](docs/mvp/03-solution.md)
+
+The look takes direction from RonDesignLab's EHR and Luna case studies. All drawings are original. The [Urbanist](app/fonts/LICENSE-Urbanist.txt) font is under the SIL Open Font License.
+
 ## At a glance
 
 | Metric | Value |
