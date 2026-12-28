@@ -1,33 +1,31 @@
-// Offline cache for the app shell. Bump CACHE when any shipped file changes.
-const CACHE = 'chair-companion-v1';
-const SHELL = [
-  './',
-  'index.html',
-  'styles.css',
-  'strings.js',
-  'sizing.js',
-  'app.js',
-  'manifest.json',
-  'data/chairs.json',
+// Offline support. Saves every file on first visit, then answers from the saved copy
+// and refreshes it in the background, so a fix arrives on the next open.
+const CACHE = 'chair-companion-mvp-1';
+const FILES = [
+  './', 'index.html', 'styles.css', 'app.js', 'strings.js', 'art.js',
+  'core/sizing.js', 'core/care.js', 'core/board.js',
+  'data/chairs.json', 'manifest.json', 'icon.svg', 'fonts/urbanist-latin-wght-normal.woff2',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
-  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) =>
-    Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('chair-companion') && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
-// Cache first, then network; the app keeps working with no signal.
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-    const copy = res.clone();
-    caches.open(CACHE).then((c) => c.put(e.request, copy));
-    return res;
-  }).catch(() => caches.match('index.html'))));
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(caches.open(CACHE).then(async (cache) => {
+    const saved = await cache.match(e.request, { ignoreSearch: true });
+    const update = fetch(e.request).then((res) => {
+      if (res.ok) cache.put(e.request, res.clone());
+      return res;
+    });
+    if (saved) { e.waitUntil(update.catch(() => {})); return saved; }
+    return update;
+  }));
 });

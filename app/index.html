@@ -4,42 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chair Companion</title>
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="Measure for a wheelchair, keep it safe, and find a used one that fits.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <a href="#home" class="brand" id="brand">Chair Companion</a>
-    <label class="lang">
-      <span id="langLabel">Language</span>
-      <select id="langSelect">
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-    </label>
-  </header>
-
-  <nav class="nav" aria-label="Main">
-    <a href="#measure" id="navMeasure">Measure</a>
-    <a href="#maintain" id="navMaintain">Maintain</a>
-    <a href="#chairs" id="navChairs">Used chairs</a>
-  </nav>
-
-  <main id="view" tabindex="-1"></main>
-
-  <div class="speak-bar">
-    <button type="button" id="speakBtn">Read aloud</button>
-    <button type="button" id="stopBtn">Stop</button>
-  </div>
-
+  <a class="skip" href="#main" id="skip"></a>
+  <header id="top"></header>
+  <main id="main" tabindex="-1"></main>
+  <nav id="nav"></nav>
+  <div id="toast" role="status" aria-live="polite"></div>
   <script src="strings.js"></script>
-  <script src="sizing.js"></script>
+  <script src="art.js"></script>
+  <script src="core/sizing.js"></script>
+  <script src="core/care.js"></script>
+  <script src="core/board.js"></script>
   <script src="app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-  </script>
 </body>
 </html>
