@@ -1,0 +1,16 @@
+{
+  "name": "chair-companion",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Measure for a wheelchair, keep it safe, and find a used one that fits. Offline, in Indian languages.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test test/core.test.js",
+    "check:ui": "node scripts/ui-check.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "id": "demo-01",
+    "width": 40.5,
+    "depth": 40.5,
+    "footMin": 34,
+    "footMax": 46,
+    "folds": true,
+    "place": "Bengaluru",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-02",
+    "width": 43,
+    "depth": 43,
+    "footMin": 36,
+    "footMax": 48,
+    "folds": true,
+    "place": "Mysuru",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-03",
+    "width": 45.5,
+    "depth": 43,
+    "footMin": 36,
+    "footMax": 48,
+    "folds": true,
+    "place": "Hyderabad",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": false,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-04",
+    "width": 40.5,
+    "depth": 38,
+    "footMin": 30,
+    "footMax": 42,
+    "folds": false,
+    "place": "Chennai",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-05",
+    "width": 38,
+    "depth": 38,
+    "footMin": 30,
+    "footMax": 42,
+    "folds": true,
+    "place": "Pune",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-06",
+    "width": 35.5,
+    "depth": 35.5,
+    "footMin": 26,
+    "footMax": 38,
+    "folds": true,
+    "place": "Bengaluru",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-07",
+    "width": 50.5,
+    "depth": 43,
+    "footMin": 38,
+    "footMax": 50,
+    "folds": true,
+    "place": "Lucknow",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-08",
+    "width": 43,
+    "depth": 40.5,
+    "footMin": 34,
+    "footMax": 46,
+    "folds": true,
+    "place": "Guwahati",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": false
+    }
+  },
+  {
+    "id": "demo-09",
+    "width": 30.5,
+    "depth": 30.5,
+    "footMin": 20,
+    "footMax": 32,
+    "folds": true,
+    "place": "Jaipur",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  },
+  {
+    "id": "demo-10",
+    "width": 42,
+    "depth": 41,
+    "footMin": 34,
+    "footMax": 46,
+    "folds": false,
+    "place": "Bengaluru",
+    "partner": "demo",
+    "demo": true,
+    "checks": {
+      "brakes": true,
+      "frame": true,
+      "wheels": true,
+      "seat": true,
+      "footrests": true
+    }
+  }
+]
