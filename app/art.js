@@ -32,7 +32,7 @@
     calf: side + line(186, 170, 256, 170, 'guide') + dim(256, 170, 256, 255),
     blade: side + line(90, 92, 48, 92, 'guide') + '<circle cx="96" cy="92" r="6" class="spot"/>' + dim(42, 92, 42, 170),
     ribs: side + line(90, 120, 48, 120, 'guide') + '<circle cx="96" cy="120" r="6" class="spot"/>' + dim(42, 120, 42, 170),
-    cushion: `<g transform="translate(0 -16)">${side.replace(bench, '')}</g><g>${bench}</g><rect x="66" y="154" width="112" height="17" rx="7" class="cushion"/>` + dim(256, 154, 256, 170) + line(180, 154, 250, 154, 'guide') + line(180, 170, 250, 170, 'guide'),
+    cushion: side.replace(bench, '<rect x="62" y="190" width="106" height="16" rx="5" class="wood"/><path d="M78 206v48M152 206v48" class="woodline"/><rect x="66" y="169" width="106" height="21" rx="8" class="cushion"/>') + line(172, 170, 256, 170, 'guide') + line(172, 190, 256, 190, 'guide') + dim(256, 170, 256, 190),
     prep: side + '<rect x="238" y="206" width="54" height="11" rx="3" class="book"/><rect x="234" y="219" width="62" height="11" rx="3" class="book"/><circle cx="262" cy="180" r="19" class="tape"/><circle cx="262" cy="180" r="7" class="tapehole"/><path d="M243 180v22h-22" class="tapeline"/>',
   };
 

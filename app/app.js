@@ -39,7 +39,7 @@
       else if (k === 'value' || k === 'checked') el[k] = v;
       else el.setAttribute(k, v === true ? '' : v);
     });
-    el.append(...kids.flat().filter((c) => c !== null && c !== undefined && c !== false));
+    el.append(...kids.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
     return el;
   }
   // Only for our own drawings from art.js.
@@ -224,6 +224,7 @@
       row[n] = v;
       draft.raw[step] = row;
       err.textContent = '';
+      document.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
       save();
     };
     const values = draft.raw[step] || [];
@@ -488,7 +489,7 @@
     return [
       title(t('ch.offer'), '#chairs'),
       h('p', { class: 'lead' }, t('of.intro')),
-      h('form', { novalidate: true, onsubmit: (e) => { e.preventDefault(); make(); } },
+      h('form', { novalidate: true, oninput: () => errors.replaceChildren(), onsubmit: (e) => { e.preventDefault(); make(); } },
         h('fieldset', { class: 'card' }, h('legend', {}, t('of.size')),
           h('div', { class: 'pair' },
             numberField('of-width', t('of.width'), offer.raw.width, (v) => { offer.raw.width = v; }),
@@ -604,7 +605,7 @@
     $('nav').setAttribute('aria-label', t('nav.label'));
     const tab = TAB_OF[route] || route;
     $('nav').replaceChildren(...TABS.map(([id, ic]) => h('a', { href: `#${id}`, 'aria-current': tab === id ? 'page' : null }, icon(ic), h('span', {}, t(`nav.${id}`)))));
-    $('main').className = `screen-${route}`;
+    document.body.dataset.screen = route; // measuring hides the tab bar, so nothing covers Next
     $('main').replaceChildren(...[ROUTES[route](arg)].flat(3).filter(Boolean));
     const h1 = $('main').querySelector('h1');
     document.title = route === 'home' ? t('app.name') : `${h1.textContent} · ${t('app.name')}`;
@@ -615,6 +616,7 @@
 
   window.addEventListener('hashchange', () => {
     if (location.hash === '#main') return;
+    $('toast').textContent = '';
     const h1 = render();
     window.scrollTo(0, 0);
     h1.focus({ preventScroll: true });
